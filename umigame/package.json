@@ -1,0 +1,13 @@
+{
+  "name": "mystery-cafe-gemini",
+  "version": "1.0.0",
+  "description": "スマホ縦画面で遊べるGemini API連携の推理ゲームWebアプリ（逆アキネーター & ウミガメのスープ）",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "npx netlify-cli dev",
+    "test:backend": "node --check netlify/functions/game.js"
+  }
+}

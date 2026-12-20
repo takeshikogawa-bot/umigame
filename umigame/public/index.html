@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14110f" />
+  <title>推理カフェ 霧と珈琲 | Gemini推理ゲーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== トップ画面 ==================== -->
+    <main id="home-screen" class="screen active" aria-label="トップ画面">
+      <div class="home-scroll">
+        <header class="cafe-hero">
+          <div class="cafe-emblem" aria-hidden="true">☕</div>
+          <p class="cafe-eyebrow">MYSTERY CAFÉ</p>
+          <h1 class="cafe-title">推理カフェ 霧と珈琲</h1>
+          <p class="cafe-subtitle">スマホでサクッと遊ぶ、AIマスターとの推理タイム</p>
+        </header>
+
+        <section class="mode-section" aria-label="ゲームモード選択">
+          <h2 class="section-label">遊びたいモードを選ぶ</h2>
+
+          <!-- モード1: 逆アキネーター -->
+          <div class="mode-card selected" data-mode="akinator" role="button" tabindex="0" aria-pressed="true">
+            <div class="mode-card-header">
+              <div class="mode-icon" aria-hidden="true">🎯</div>
+              <div class="mode-meta">
+                <div class="mode-title-row">
+                  <h3 class="mode-title">逆アキネーター</h3>
+                  <span class="mode-tag">単語当て・5問以内</span>
+                </div>
+                <p class="mode-desc">マスターが思い浮かべた秘密の単語を、「はい／いいえ／微妙」の質問で当てよう。</p>
+              </div>
+              <div class="mode-radio" aria-hidden="true"></div>
+            </div>
+
+            <div class="genre-panel" id="genre-panel">
+              <p class="genre-label">ジャンルを選択</p>
+              <div class="genre-chips" role="radiogroup" aria-label="ジャンル選択">
+                <button type="button" class="genre-chip active" data-genre="all" aria-checked="true">すべて</button>
+                <button type="button" class="genre-chip" data-genre="daily" aria-checked="false">日用品</button>
+                <button type="button" class="genre-chip" data-genre="food" aria-checked="false">食べ物</button>
+                <button type="button" class="genre-chip" data-genre="vehicle_place" aria-checked="false">乗り物・場所</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- モード2: ウミガメのスープ -->
+          <div class="mode-card" data-mode="umigame" role="button" tabindex="0" aria-pressed="false">
+            <div class="mode-card-header">
+              <div class="mode-icon" aria-hidden="true">🐢</div>
+              <div class="mode-meta">
+                <div class="mode-title-row">
+                  <h3 class="mode-title">ウミガメのスープ</h3>
+                  <span class="mode-tag">水平思考パズル</span>
+                </div>
+                <p class="mode-desc">不思議な出来事の真相を、「はい／いいえ／関係ありません」の質問から解き明かそう。</p>
+              </div>
+              <div class="mode-radio" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-features" aria-label="遊びやすさの工夫">
+          <div class="feature-pill">💡 3回目の質問で一言アドバイス自動表示</div>
+          <div class="feature-pill">✨ 迷ったらワンタップ例文チップ</div>
+        </section>
+      </div>
+
+      <div class="home-footer">
+        <button id="start-game-btn" type="button" class="btn-primary btn-lg">
+          <span class="btn-text">推理をはじめる</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== ゲーム画面 ==================== -->
+    <section id="game-screen" class="screen" aria-label="ゲーム画面" hidden>
+      <!-- ヘッダー -->
+      <header class="game-header">
+        <button id="back-home-btn" type="button" class="icon-btn" aria-label="トップへ戻る">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="header-center">
+          <h2 id="header-mode-title" class="header-title">逆アキネーター</h2>
+          <p id="header-mode-sub" class="header-sub">ジャンル：すべて</p>
+        </div>
+        <div id="counter-badge" class="counter-badge">残り 5回</div>
+      </header>
+
+      <!-- 問題／進捗パネル -->
+      <div id="context-bar" class="context-bar">
+        <!-- 逆アキネーター用スロット -->
+        <div id="akinator-progress" class="akinator-progress" hidden>
+          <span class="progress-label">質問チャンス</span>
+          <div id="chance-dots" class="chance-dots" aria-label="残り質問回数"></div>
+        </div>
+
+        <!-- ウミガメのスープ用問題カード -->
+        <div id="puzzle-card" class="puzzle-card" hidden>
+          <button id="toggle-puzzle-btn" type="button" class="puzzle-card-head" aria-expanded="true">
+            <span class="puzzle-badge">📜 問題</span>
+            <span id="puzzle-title-text" class="puzzle-title-text">不思議な出来事</span>
+            <span id="puzzle-chevron" class="puzzle-chevron" aria-hidden="true">▲</span>
+          </button>
+          <div id="puzzle-body" class="puzzle-body">
+            <p id="puzzle-text" class="puzzle-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- チャット履歴 -->
+      <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+
+      <!-- 入力・操作フッター -->
+      <footer id="game-footer" class="game-footer">
+        <!-- プレイ中の操作エリア -->
+        <div id="active-controls">
+          <!-- アクションボタン行 -->
+          <div class="action-bar">
+            <button id="hint-btn" type="button" class="action-pill">
+              <span aria-hidden="true">💡</span> ヒント
+            </button>
+            <button id="solve-btn" type="button" class="action-pill action-pill-accent">
+              <span aria-hidden="true">🔎</span> <span id="solve-btn-label">真相を解答する</span>
+            </button>
+            <button id="giveup-btn" type="button" class="action-pill action-pill-danger">
+              <span aria-hidden="true">🏳️</span> ギブアップ
+            </button>
+          </div>
+
+          <!-- 質問の例文チップ（入力欄の上部） -->
+          <div id="example-chips-wrap" class="example-chips-wrap" aria-label="質問の例文チップ">
+            <span class="chips-caption">例文をタップで質問：</span>
+            <div id="example-chips" class="example-chips"></div>
+          </div>
+
+          <!-- テキスト入力フォーム -->
+          <form id="question-form" class="question-form" autocomplete="off">
+            <input
+              id="question-input"
+              type="text"
+              class="question-input"
+              placeholder="はい／いいえで答えられる質問を入力…"
+              maxlength="200"
+              enterkeyhint="send"
+            />
+            <button id="send-btn" type="submit" class="send-btn" aria-label="送信">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- ゲーム終了後のフッター -->
+        <div id="finished-controls" class="finished-controls" hidden>
+          <button id="next-problem-btn" type="button" class="btn-primary">
+            次の問題へ →
+          </button>
+          <button id="return-home-btn" type="button" class="btn-secondary">
+            モード選択へ
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== 解答モーダル ==================== -->
+    <div id="solve-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="solve-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="solve-modal-title" class="modal-title">真相を解答する</h3>
+          <button id="close-solve-modal" type="button" class="modal-close" aria-label="閉じる">✕</button>
+        </div>
+        <p id="solve-modal-note" class="modal-note"></p>
+        <form id="solve-form">
+          <textarea
+            id="solve-textarea"
+            class="solve-textarea"
+            rows="4"
+            maxlength="400"
+            placeholder="あなたの推理を入力してください…"
+          ></textarea>
+          <div class="modal-actions">
+            <button type="button" id="cancel-solve-btn" class="btn-secondary">キャンセル</button>
+            <button type="submit" id="submit-solve-btn" class="btn-primary">この推理で解答する</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== ギブアップ確認モーダル ==================== -->
+    <div id="giveup-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="giveup-modal-title">
+      <div class="modal-sheet modal-sheet-sm">
+        <div class="modal-header">
+          <h3 id="giveup-modal-title" class="modal-title">ギブアップしますか？</h3>
+          <button id="close-giveup-modal" type="button" class="modal-close" aria-label="閉じる">✕</button>
+        </div>
+        <p class="modal-note">ギブアップすると、正解・真相と詳しい解説が表示されます。</p>
+        <div class="modal-actions">
+          <button type="button" id="cancel-giveup-btn" class="btn-secondary">まだ考える</button>
+          <button type="button" id="confirm-giveup-btn" class="btn-danger">正解を見る</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
